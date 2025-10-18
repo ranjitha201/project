@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dummy Static Web Page — FastTrack</title>
+  <meta name="description" content="A small dummy static webpage for demos, teams, and testing." />
+
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#7c3aed;--muted:#9aa4b2;--glass:rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;line-height:1.45;background:linear-gradient(180deg,#071428 0%, #0b1220 100%);color:#e6eef8}
+    header{padding:20px 28px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:10px;display:inline-grid;place-items:center;background:linear-gradient(135deg,var(--accent),#06b6d4);font-weight:700;color:white}
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px}
+    .hero{padding:48px 28px;display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center}
+    .hero-card{background:var(--glass);padding:28px;border-radius:14px;backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+    h1{font-size:28px;margin:0 0 8px}
+    p.lead{color:var(--muted);margin:0 0 16px}
+    .cta{display:flex;gap:10px}
+    .btn{padding:10px 14px;border-radius:8px;border:0;cursor:pointer;font-weight:600}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#06b6d4);color:#021022}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .stats{display:flex;gap:12px;margin-top:18px}
+    .stat{background:rgba(255,255,255,0.02);padding:10px;border-radius:8px;text-align:center;min-width:90px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:28px}
+    .card{background:var(--card);padding:18px;border-radius:12px}
+    .small{font-size:13px;color:var(--muted)}
+
+    footer{padding:18px 28px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+
+    /* responsive */
+    @media (max-width:900px){.hero{grid-template-columns:1fr;}.grid{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:560px){.grid{grid-template-columns:1fr}.logo{width:36px;height:36px}} 
+
+    /* tiny interactive demo style */
+    .search{display:flex;gap:8px;margin-top:12px}
+    input[type=text]{flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">FT</div>
+      <div>
+        <div style="font-weight:700">FastTrack</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px">Dummy static page</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-card">
+      <h1>Ship prototypes faster — without a backend</h1>
+      <p class="lead">This is a small, static demo page you can use for testing, screenshots, or quick presentations. Everything is local and requires no server.</p>
+
+      <div class="search">
+        <input id="q" type="text" placeholder="Try: onboarding checklist" />
+        <button class="btn btn-primary" onclick="doSearch()">Search</button>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div style="font-weight:700">12</div>
+          <div class="small">Projects</div>
+        </div>
+        <div class="stat">
+          <div style="font-weight:700">34</div>
+          <div class="small">Components</div>
+        </div>
+        <div class="stat">
+          <div style="font-weight:700">1.2k</div>
+          <div class="small">Visitors</div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="hero-card" style="display:flex;flex-direction:column;gap:12px">
+      <div style="font-weight:700">Quick actions</div>
+      <button class="btn btn-primary" onclick="alert('Saved!')">Save snapshot</button>
+      <button class="btn btn-ghost" onclick="downloadDemo()">Download HTML</button>
+
+      <div style="margin-top:8px">
+        <div class="small">Preview</div>
+        <div style="margin-top:10px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);padding:8px;border-radius:8px;text-align:center">
+          <div style="height:140px;display:grid;place-items:center;color:var(--muted)">Image placeholder</div>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <section id="features" style="padding:0 28px 8px">
+    <div style="display:flex;justify-content:space-between;align-items:end">
+      <h2 style="margin:0">Features</h2>
+      <div class="small">Last updated: Oct 18, 2025</div>
+    </div>
+  </section>
+
+  <section class="grid" aria-label="feature-cards">
+    <article class="card">
+      <h3 style="margin:0 0 8px">Static & fast</h3>
+      <p class="small">Perfect for demos, documentation, and landing pages. No server required.</p>
+    </article>
+
+    <article class="card">
+      <h3 style="margin:0 0 8px">Editable</h3>
+      <p class="small">Single-file HTML, CSS, and JS — easy to copy and modify.</p>
+    </article>
+
+    <article class="card">
+      <h3 style="margin:0 0 8px">Accessible</h3>
+      <p class="small">Simple structure with good color contrast and keyboard focus for inputs.</p>
+    </article>
+
+    <article class="card">
+      <h3 style="margin:0 0 8px">Reusable</h3>
+      <p class="small">Drop-in components you can extract into real projects.</p>
+    </article>
+
+    <article class="card">
+      <h3 style="margin:0 0 8px">Lightweight</h3>
+      <p class="small">Tiny CSS and a couple of vanilla JS functions — no frameworks.</p>
+    </article>
+
+    <article class="card">
+      <h3 style="margin:0 0 8px">Printable</h3>
+      <p class="small">Looks clean on a printed page — good for handouts.</p>
+    </article>
+  </section>
+
+  <section id="contact" style="padding:22px 28px">
+    <div class="hero-card" style="padding:18px">
+      <h3 style="margin-top:0">Contact</h3>
+      <form onsubmit="event.preventDefault(); alert('Thanks — demo only')">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input type="text" placeholder="Your name" required style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit" />
+          <input type="email" placeholder="you@example.com" required style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit" />
+        </div>
+        <textarea placeholder="Message" required style="width:100%;margin-top:8px;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;height:96px"></textarea>
+        <div style="margin-top:10px;display:flex;justify-content:flex-end">
+          <button class="btn btn-primary" type="submit">Send</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div>© FastTrack — demo • No backend</div>
+    <div class="small">Made with ♥ — save as <code>index.html</code></div>
+  </footer>
+
+  <script>
+    function doSearch(){
+      const q = document.getElementById('q').value.trim();
+      if(!q)return alert('Type something to search');
+      alert('Search (demo): "' + q + '"');
+    }
+
+    function downloadDemo(){
+      const blob = new Blob([document.documentElement.outerHTML], {type: 'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'index.html'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+  </script>
+</body>
+</html>
